@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<h1>Minhas palavras</h1>
+{% for palavra in palavras %}
+  <div class="cartao">{{ palavra.termo }} — {{ palavra.traducao }}</div>
+{% empty %}
+  <p>Você ainda não cadastrou nenhuma palavra.</p>
+{% endfor %}
+{% endblock %}
