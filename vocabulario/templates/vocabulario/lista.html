@@ -1,8 +1,20 @@
 {% extends 'base.html' %}
+{% block titulo %}Minhas palavras{% endblock %}
 {% block conteudo %}
 <h1>Minhas palavras</h1>
+<p><a class="botao" href="{% url 'nova_palavra' %}">+ Nova palavra</a></p>
 {% for palavra in palavras %}
-  <div class="cartao">{{ palavra.termo }} — {{ palavra.traducao }}</div>
+  <article class="cartao palavra">
+    <div>
+      <h3>{{ palavra.termo }} <small>→ {{ palavra.traducao }}</small></h3>
+      <span class="idioma">{{ palavra.idioma.nome }}</span>
+      {% if palavra.frase_exemplo %}<p class="exemplo">“{{ palavra.frase_exemplo }}”</p>{% endif %}
+    </div>
+    <div class="acoes">
+      <a class="botao secundario" href="{% url 'editar_palavra' palavra.pk %}">Editar</a>
+      <a class="botao perigo" href="{% url 'excluir_palavra' palavra.pk %}">Excluir</a>
+    </div>
+  </article>
 {% empty %}
   <p>Você ainda não cadastrou nenhuma palavra.</p>
 {% endfor %}

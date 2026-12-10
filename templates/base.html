@@ -13,7 +13,7 @@
       <nav>
         {% if user.is_authenticated %}
           <span>Olá, {{ user.get_username }}</span>
-          {% comment %}link de nova palavra (etapa 4){% endcomment %}
+          <a href="{% url 'nova_palavra' %}">Nova palavra</a>
           <form method="post" action="{% url 'logout' %}">
             {% csrf_token %}
             <button type="submit" class="link">Sair</button>
