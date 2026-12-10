@@ -3,6 +3,19 @@
 {% block conteudo %}
 <h1>Minhas palavras</h1>
 <p><a class="botao" href="{% url 'nova_palavra' %}">+ Nova palavra</a></p>
+<form method="get" class="filtros">
+  <input type="search" name="q" value="{{ busca }}" placeholder="Buscar no termo ou na tradução" aria-label="Buscar">
+  <select name="idioma" aria-label="Filtrar por idioma">
+    <option value="">Todos os idiomas</option>
+    {% for idioma in idiomas %}
+      <option value="{{ idioma.pk }}"{% if idioma.pk|stringformat:"s" == idioma_id %} selected{% endif %}>{{ idioma.nome }}</option>
+    {% endfor %}
+  </select>
+  <span>
+    <button type="submit" class="botao">Filtrar</button>
+    {% if busca or idioma_id %}<a class="botao secundario" href="{% url 'lista_palavras' %}">Limpar</a>{% endif %}
+  </span>
+</form>
 {% for palavra in palavras %}
   <article class="cartao palavra">
     <div>
@@ -16,6 +29,6 @@
     </div>
   </article>
 {% empty %}
-  <p>Você ainda não cadastrou nenhuma palavra.</p>
+  {% if busca or idioma_id %}<p>Nenhuma palavra encontrada com esses filtros.</p>{% else %}<p>Você ainda não cadastrou nenhuma palavra.</p>{% endif %}
 {% endfor %}
 {% endblock %}

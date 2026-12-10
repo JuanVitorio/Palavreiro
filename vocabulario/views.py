@@ -1,10 +1,11 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
 
 from .forms import PalavraForm
-from .models import Palavra
+from .models import Idioma, Palavra
 
 
 def _palavra_do_usuario(request, pk):
@@ -15,7 +16,25 @@ def _palavra_do_usuario(request, pk):
 @login_required
 def lista_palavras(request):
     palavras = Palavra.objects.filter(usuario=request.user).select_related('idioma')
-    return render(request, 'vocabulario/lista.html', {'palavras': palavras})
+    idiomas = Idioma.objects.filter(usuario=request.user)
+
+    busca = request.GET.get('q', '').strip()
+    if busca:
+        palavras = palavras.filter(Q(termo__icontains=busca) | Q(traducao__icontains=busca))
+
+    idioma_id = request.GET.get('idioma', '')
+    if idioma_id.isdigit():
+        # Idioma de outro usuário não está em `idiomas`, então não filtra nada vazado.
+        palavras = palavras.filter(idioma__in=idiomas.filter(pk=idioma_id))
+    else:
+        idioma_id = ''
+
+    return render(request, 'vocabulario/lista.html', {
+        'palavras': palavras,
+        'idiomas': idiomas,
+        'busca': busca,
+        'idioma_id': idioma_id,
+    })
 
 
 @login_required
