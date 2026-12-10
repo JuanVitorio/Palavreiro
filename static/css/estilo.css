@@ -1,0 +1,33 @@
+/* Palavreiro - estilos simples e responsivos */
+:root { --cor: #2f6f5e; --cor-escura: #22544a; --fundo: #f5f7f6; --borda: #d8e0dd; --erro: #b3261e; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--fundo); color: #1d2b27; line-height: 1.5; }
+a { color: var(--cor); }
+.topo { background: var(--cor); color: #fff; }
+.topo .conteudo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem 1rem; }
+.topo a, .topo button.link { color: #fff; text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; }
+.topo .marca { font-weight: 700; font-size: 1.25rem; }
+.topo nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.topo form { display: inline; margin: 0; }
+.conteudo { max-width: 56rem; margin: 0 auto; padding: 1rem; }
+.cartao { background: #fff; border: 1px solid var(--borda); border-radius: .5rem; padding: 1rem; margin-bottom: 1rem; }
+.botao { display: inline-block; background: var(--cor); color: #fff; border: 0; border-radius: .375rem; padding: .5rem 1rem; font: inherit; cursor: pointer; text-decoration: none; }
+.botao:hover { background: var(--cor-escura); }
+.botao.secundario { background: #fff; color: var(--cor); border: 1px solid var(--cor); }
+.botao.perigo { background: var(--erro); }
+form p { margin: 0 0 1rem; }
+form label { display: block; font-weight: 600; margin-bottom: .25rem; }
+input[type=text], input[type=password], input[type=search], select, textarea { width: 100%; padding: .5rem; border: 1px solid var(--borda); border-radius: .375rem; font: inherit; background: #fff; }
+.helptext { display: block; font-size: .85rem; color: #5c6b66; }
+.errorlist { color: var(--erro); list-style: none; padding: 0; margin: .25rem 0; }
+.mensagens { list-style: none; padding: 0; margin: 0 0 1rem; }
+.mensagens li { background: #e3f2ec; border: 1px solid #b7d8cb; padding: .5rem 1rem; border-radius: .375rem; margin-bottom: .5rem; }
+.mensagens li.error { background: #fbe9e7; border-color: #f0b8b2; }
+.filtros { display: grid; grid-template-columns: 1fr; gap: .5rem; margin-bottom: 1rem; }
+.palavra { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+.palavra h3 { margin: 0; }
+.palavra .idioma { font-size: .8rem; background: #e3f2ec; border-radius: 1rem; padding: .1rem .6rem; }
+.palavra .exemplo { color: #5c6b66; font-style: italic; margin: .25rem 0 0; }
+.acoes { display: flex; gap: .5rem; align-items: flex-start; }
+.acoes form { margin: 0; }
+@media (min-width: 40rem) { .filtros { grid-template-columns: 2fr 1fr auto; align-items: center; } }
