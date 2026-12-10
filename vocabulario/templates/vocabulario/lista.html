@@ -2,9 +2,8 @@
 {% block titulo %}Minhas palavras{% endblock %}
 {% block conteudo %}
 <h1>Minhas palavras</h1>
-<p><a class="botao" href="{% url 'nova_palavra' %}">+ Nova palavra</a></p>
 <form method="get" class="filtros">
-  <input type="search" name="q" value="{{ busca }}" placeholder="Buscar no termo ou na tradução" aria-label="Buscar">
+  <input type="search" name="q" value="{{ busca }}" placeholder="Termo ou tradução" aria-label="Buscar">
   <select name="idioma" aria-label="Filtrar por idioma">
     <option value="">Todos os idiomas</option>
     {% for idioma in idiomas %}
@@ -12,10 +11,17 @@
     {% endfor %}
   </select>
   <span>
-    <button type="submit" class="botao">Filtrar</button>
+    <button type="submit" class="botao">
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg>
+      Pesquisar
+    </button>
     {% if busca or idioma_id %}<a class="botao secundario" href="{% url 'lista_palavras' %}">Limpar</a>{% endif %}
   </span>
 </form>
+<div class="direita acoes-lista">
+  <a class="botao secundario" href="{% url 'lista_idiomas' %}">Idiomas</a>
+  <a class="botao" href="{% url 'nova_palavra' %}">+ Nova palavra</a>
+</div>
 {% for palavra in palavras %}
   <article class="cartao palavra">
     <div>

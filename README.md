@@ -1,6 +1,6 @@
 # Palavreiro 📒
 
-Caderno de vocabulário para quem estuda idiomas. Cada pessoa se cadastra, registra suas palavras (termo original, tradução, frase de exemplo e idioma) e só enxerga o que é seu. Há busca (no termo e na tradução) e filtro por idioma.
+Caderno de vocabulário para quem estuda idiomas. Cada pessoa se cadastra, registra suas palavras (termo original, tradução, frase de exemplo e idioma) e só enxerga o que é seu. Há busca (no termo e na tradução) e filtro por idioma. Cada pessoa cadastra os próprios idiomas antes de adicionar palavras.
 
 Feito com Python 3.12+ e Django 6.1, usando a autenticação nativa (`django.contrib.auth`).
 

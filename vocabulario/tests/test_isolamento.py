@@ -1,5 +1,6 @@
 """Regra principal: um usuário não pode ver nem alterar as palavras de outro."""
 from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError
 from django.test import TestCase
 from django.urls import reverse
 
@@ -32,7 +33,7 @@ class IsolamentoTests(TestCase):
         url = reverse('editar_palavra', args=[self.palavra_beto.pk])
         self.assertEqual(self.client.get(url).status_code, 404)
         resposta = self.client.post(url, {
-            'idioma_nome': 'Alemão', 'termo': 'hackeado', 'traducao': 'x', 'frase_exemplo': ''})
+            'idioma': self.palavra_beto.idioma_id, 'termo': 'hackeado', 'traducao': 'x', 'frase_exemplo': ''})
         self.assertEqual(resposta.status_code, 404)
         self.palavra_beto.refresh_from_db()
         self.assertEqual(self.palavra_beto.termo, 'Haus')
@@ -52,13 +53,37 @@ class IsolamentoTests(TestCase):
             self.assertEqual(resposta.status_code, 302, nome)
             self.assertTrue(resposta.url.startswith(reverse('login')), nome)
 
-    def test_nova_palavra_nao_reaproveita_idioma_de_outro_usuario(self):
-        self.client.post(reverse('nova_palavra'), {
-            'idioma_nome': 'alemão', 'termo': 'Tisch', 'traducao': 'mesa', 'frase_exemplo': ''})
-        nova = Palavra.objects.get(termo='Tisch')
-        self.assertEqual(nova.usuario, self.ana)
-        self.assertEqual(nova.idioma.usuario, self.ana)
-        self.assertNotEqual(nova.idioma.pk, Idioma.objects.get(usuario=self.beto).pk)
+    def test_nao_cria_palavra_com_idioma_de_outro_usuario(self):
+        resposta = self.client.post(reverse('nova_palavra'), {
+            'idioma': self.palavra_beto.idioma_id, 'termo': 'Tisch', 'traducao': 'mesa'})
+        self.assertEqual(resposta.status_code, 200)
+        self.assertIn('idioma', resposta.context['form'].errors)
+        self.assertFalse(Palavra.objects.filter(termo='Tisch').exists())
+
+    def test_nao_move_a_propria_palavra_para_idioma_de_outro_usuario(self):
+        self.client.post(reverse('editar_palavra', args=[self.palavra_ana.pk]), {
+            'idioma': self.palavra_beto.idioma_id, 'termo': 'gato', 'traducao': 'gato'})
+        self.palavra_ana.refresh_from_db()
+        self.assertEqual(self.palavra_ana.idioma.usuario, self.ana)
+
+    def test_formulario_oferece_apenas_idiomas_do_usuario(self):
+        resposta = self.client.get(reverse('nova_palavra'))
+        self.assertContains(resposta, 'Espanhol')
+        self.assertNotContains(resposta, 'Alemão')
+
+    def test_nao_ve_nem_altera_idioma_de_outro_usuario(self):
+        pk = self.palavra_beto.idioma_id
+        self.assertNotContains(self.client.get(reverse('lista_idiomas')), 'Alemão')
+        for nome in ['editar_idioma', 'excluir_idioma']:
+            url = reverse(nome, args=[pk])
+            self.assertEqual(self.client.get(url).status_code, 404, nome)
+            self.assertEqual(self.client.post(url, {'nome': 'hackeado'}).status_code, 404, nome)
+        self.assertEqual(Idioma.objects.get(pk=pk).nome, 'Alemão')
+
+    def test_modelo_rejeita_idioma_de_outro_dono(self):
+        palavra = Palavra(usuario=self.ana, idioma=self.palavra_beto.idioma, termo='a', traducao='b')
+        with self.assertRaises(ValidationError):
+            palavra.full_clean()
 
 
 class CrudTests(TestCase):
@@ -67,16 +92,16 @@ class CrudTests(TestCase):
         self.client.force_login(self.usuario)
 
     def test_criar_editar_e_excluir(self):
+        idioma = Idioma.objects.create(usuario=self.usuario, nome='Inglês')
         self.client.post(reverse('nova_palavra'), {
-            'idioma_nome': 'Inglês', 'termo': 'book', 'traducao': 'livro', 'frase_exemplo': 'A book.'})
+            'idioma': idioma.pk, 'termo': 'book', 'traducao': 'livro', 'frase_exemplo': 'A book.'})
         palavra = Palavra.objects.get()
-        self.assertEqual(palavra.idioma.nome, 'Inglês')
+        self.assertEqual(palavra.idioma, idioma)
 
         self.client.post(reverse('editar_palavra', args=[palavra.pk]), {
-            'idioma_nome': 'inglês', 'termo': 'books', 'traducao': 'livros', 'frase_exemplo': ''})
+            'idioma': idioma.pk, 'termo': 'books', 'traducao': 'livros', 'frase_exemplo': ''})
         palavra.refresh_from_db()
         self.assertEqual(palavra.termo, 'books')
-        self.assertEqual(Idioma.objects.count(), 1)  # reaproveitou o idioma, sem duplicar
 
         self.client.post(reverse('excluir_palavra', args=[palavra.pk]))
         self.assertFalse(Palavra.objects.exists())

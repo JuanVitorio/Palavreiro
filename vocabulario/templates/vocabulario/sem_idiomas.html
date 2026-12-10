@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block titulo %}Nova palavra{% endblock %}
+{% block conteudo %}
+<div class="formulario">
+  <h1>Nova palavra</h1>
+  <p><strong>Não há idiomas cadastrados.</strong></p>
+  <p>Cadastre um idioma antes de adicionar sua primeira palavra.</p>
+  <a class="botao" href="{% url 'lista_idiomas' %}">Cadastrar idioma</a>
+  <a class="botao secundario" href="{% url 'lista_palavras' %}">Voltar</a>
+</div>
+{% endblock %}

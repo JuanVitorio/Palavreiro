@@ -3,39 +3,34 @@ from django import forms
 from .models import Idioma, Palavra
 
 
-class PalavraForm(forms.ModelForm):
-    """Formulário de palavra. O idioma é digitado e criado para o usuário se ainda não existir."""
+class IdiomaForm(forms.ModelForm):
+    class Meta:
+        model = Idioma
+        fields = ['nome']
 
-    idioma_nome = forms.CharField(
-        label='Idioma', max_length=50,
-        help_text='Ex.: Espanhol, Inglês. Se for novo, será criado automaticamente.',
-    )
+    def __init__(self, *args, usuario, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.instance.usuario = usuario
+
+    def clean_nome(self):
+        nome = ' '.join(self.cleaned_data['nome'].split())
+        repetidos = Idioma.objects.filter(usuario=self.instance.usuario, nome__iexact=nome)
+        if repetidos.exclude(pk=self.instance.pk).exists():
+            raise forms.ValidationError('Você já cadastrou esse idioma.')
+        return nome
+
+
+class PalavraForm(forms.ModelForm):
+    """Formulário de palavra. Só aceita idiomas do próprio usuário."""
 
     class Meta:
         model = Palavra
-        fields = ['termo', 'traducao', 'frase_exemplo']
+        fields = ['idioma', 'termo', 'traducao', 'frase_exemplo']
         widgets = {'frase_exemplo': forms.Textarea(attrs={'rows': 3})}
 
     def __init__(self, *args, usuario, **kwargs):
         super().__init__(*args, **kwargs)
-        self.usuario = usuario
-        self.order_fields(['idioma_nome', 'termo', 'traducao', 'frase_exemplo'])
-        self.fields['idioma_nome'].widget.attrs['list'] = 'idiomas-do-usuario'
-        self.nomes_idiomas = list(usuario.idiomas.values_list('nome', flat=True))
-        if self.instance.pk:
-            self.fields['idioma_nome'].initial = self.instance.idioma.nome
-
-    def clean_idioma_nome(self):
-        return ' '.join(self.cleaned_data['idioma_nome'].split())
-
-    def save(self, commit=True):
-        nome = self.cleaned_data['idioma_nome']
-        idioma = Idioma.objects.filter(usuario=self.usuario, nome__iexact=nome).first()
-        if idioma is None:
-            idioma = Idioma.objects.create(usuario=self.usuario, nome=nome)
-        palavra = super().save(commit=False)
-        palavra.usuario = self.usuario
-        palavra.idioma = idioma
-        if commit:
-            palavra.save()
-        return palavra
+        self.instance.usuario = usuario
+        # O queryset é a validação no backend: id de outro usuário é rejeitado.
+        self.fields['idioma'].queryset = usuario.idiomas.all()
+        self.fields['idioma'].empty_label = 'Selecione um idioma'

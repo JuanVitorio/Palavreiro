@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block titulo %}Meus idiomas{% endblock %}
+{% block conteudo %}
+<h1>Meus idiomas</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="botao">Cadastrar idioma</button>
+  <a class="botao secundario" href="{% url 'lista_palavras' %}">Voltar às palavras</a>
+</form>
+<h2>Cadastrados</h2>
+{% for idioma in idiomas %}
+  <article class="cartao palavra">
+    <div>
+      <h3>{{ idioma.nome }}</h3>
+      <span class="idioma">{{ idioma.total }} palavra{{ idioma.total|pluralize }}</span>
+    </div>
+    <div class="acoes">
+      <a class="botao secundario" href="{% url 'editar_idioma' idioma.pk %}">Editar</a>
+      <a class="botao perigo" href="{% url 'excluir_idioma' idioma.pk %}">Excluir</a>
+    </div>
+  </article>
+{% empty %}
+  <p>Não há idiomas cadastrados.</p>
+{% endfor %}
+{% endblock %}

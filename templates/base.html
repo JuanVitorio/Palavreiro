@@ -6,17 +6,20 @@
   <title>{% block titulo %}Palavreiro{% endblock %} · Palavreiro</title>
   <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
 </head>
-<body>
+<body class="{% block classe_body %}{% endblock %}">
+  {% block cabecalho %}
   <header class="topo">
     <div class="conteudo">
-      <a class="marca" href="{% url 'lista_palavras' %}">📒 Palavreiro</a>
+      <a class="marca" href="{% url 'lista_palavras' %}">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zm0 0A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+        Palavreiro
+      </a>
       <nav>
         {% if user.is_authenticated %}
-          <span>Olá, {{ user.get_username }}</span>
-          <a href="{% url 'nova_palavra' %}">Nova palavra</a>
+          <span>Olá, <strong>{{ user.get_username }}</strong></span>
           <form method="post" action="{% url 'logout' %}">
             {% csrf_token %}
-            <button type="submit" class="link">Sair</button>
+            <button type="submit" class="botao perigo">Sair</button>
           </form>
         {% else %}
           <a href="{% url 'login' %}">Entrar</a>
@@ -25,13 +28,16 @@
       </nav>
     </div>
   </header>
+  {% endblock %}
   <main class="conteudo">
+    <div class="painel {% block classe_painel %}{% endblock %}">
     {% if messages %}
       <ul class="mensagens">
         {% for mensagem in messages %}<li class="{{ mensagem.tags }}">{{ mensagem }}</li>{% endfor %}
       </ul>
     {% endif %}
     {% block conteudo %}{% endblock %}
+    </div>
   </main>
 </body>
 </html>

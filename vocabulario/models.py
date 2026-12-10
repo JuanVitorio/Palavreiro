@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db import models
 
 
@@ -27,7 +28,7 @@ class Palavra(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='palavras'
     )
     idioma = models.ForeignKey(
-        Idioma, on_delete=models.CASCADE, related_name='palavras', verbose_name='idioma'
+        Idioma, on_delete=models.RESTRICT, related_name='palavras', verbose_name='idioma'
     )
     termo = models.CharField('termo original', max_length=200)
     traducao = models.CharField('tradução', max_length=200)
@@ -41,3 +42,8 @@ class Palavra(models.Model):
 
     def __str__(self):
         return f'{self.termo} ({self.traducao})'
+
+    def clean(self):
+        # Vale também para o admin: o idioma tem que ser do mesmo dono da palavra.
+        if self.idioma_id and self.usuario_id and self.idioma.usuario_id != self.usuario_id:
+            raise ValidationError('O idioma escolhido não pertence a este usuário.')
