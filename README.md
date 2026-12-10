@@ -71,7 +71,7 @@ static/css/    estilos
 
 1. Em um console Bash do PythonAnywhere, clone o projeto e crie o ambiente virtual (use a mesma versão de Python do site, 3.12 ou superior):
    ```bash
-   git clone https://github.com/JuanVitorio/Palavreiro.git
+   git clone https://github.com/SEU_USUARIO_GITHUB/Palavreiro.git
    cd Palavreiro
    mkvirtualenv palavreiro --python=python3.13
    pip install -r requirements.txt
