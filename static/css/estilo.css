@@ -29,6 +29,8 @@ a { color: var(--cor); }
 .direita { display: flex; justify-content: flex-end; }
 .acoes-lista { flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
 .centralizado { text-align: center; margin: 1.25rem 0 0; }
+.titulo-logo { display: flex; align-items: center; justify-content: center; gap: .75rem; }
+.centralizado a { white-space: nowrap; }
 h1, h2, h3 { color: var(--titulo); }
 textarea { resize: none; }
 .painel h1 { margin-top: 0; }
