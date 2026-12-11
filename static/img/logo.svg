@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="512" height="512">
+  <title>Palavreiro</title>
+  <rect x="1" y="1" width="46" height="46" rx="11" fill="#1e4a8c" stroke="#8fb0e3" stroke-width="1.5"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 34V14h5.5a6 6 0 0 1 0 12H9" stroke-width="3"/>
+    <path transform="translate(20 12)" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zm0 0A2.5 2.5 0 0 0 6.5 22H20v-5" stroke-width="2.2"/>
+  </g>
+</svg>

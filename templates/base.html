@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block titulo %}Palavreiro{% endblock %} · Palavreiro</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/logo.svg' %}">
   <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
 </head>
 <body class="{% block classe_body %}{% endblock %}">
@@ -11,7 +12,7 @@
   <header class="topo">
     <div class="conteudo">
       <a class="marca" href="{% url 'lista_palavras' %}">
-        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zm0 0A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+        <img class="logo" src="{% static 'img/logo.svg' %}" alt="" width="36" height="36">
         Palavreiro
       </a>
       <nav>
