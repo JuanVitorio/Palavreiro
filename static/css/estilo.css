@@ -56,6 +56,11 @@ input[type=text], input[type=password], input[type=search], select, textarea { w
 .palavra h3 { margin: 0; }
 .palavra .idioma { font-size: .8rem; background: var(--destaque); border-radius: 1rem; padding: .1rem .6rem; }
 .palavra .exemplo { color: var(--texto-suave); font-style: italic; margin: .25rem 0 0; }
+/* Listagem: marcador do idioma no canto superior direito e ações embaixo. */
+.palavra-item { position: relative; flex-direction: column; justify-content: flex-start; }
+.palavra-item h3 { padding-right: 7.5rem; }
+.palavra-item .idioma { position: absolute; top: .75rem; right: .75rem; max-width: 7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.palavra-item .acoes { justify-content: flex-end; margin-top: .25rem; }
 .acoes { display: flex; gap: .5rem; align-items: flex-start; }
 .acoes form { margin: 0; }
 @media (max-width: 30rem) { .painel { padding: 1rem; } .painel.compacto { padding: 2rem 1.5rem; } }

@@ -23,10 +23,10 @@
   <a class="botao" href="{% url 'nova_palavra' %}">+ Nova palavra</a>
 </div>
 {% for palavra in palavras %}
-  <article class="cartao palavra">
+  <article class="cartao palavra palavra-item">
+    <span class="idioma">{{ palavra.idioma.nome }}</span>
     <div>
       <h3>{{ palavra.termo }} <small>→ {{ palavra.traducao }}</small></h3>
-      <span class="idioma">{{ palavra.idioma.nome }}</span>
       {% if palavra.frase_exemplo %}<p class="exemplo">“{{ palavra.frase_exemplo }}”</p>{% endif %}
     </div>
     <div class="acoes">
